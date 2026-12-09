@@ -37,8 +37,6 @@ html, body { height: 100%; overflow: hidden; background: #000; }
   50%      { transform: skewX(2deg)  rotate(.6deg); }
 }
 
-.scene.past .plants, mainplant, .table, .phone { transform: scale(1.8) translateX(-20%); }
-
 /* ---------- Circle in the middle ---------- */
 .circle {
   position: absolute; top: 25%; left: 45%;

@@ -16,3 +16,38 @@ document.getElementById('toScene3').addEventListener('click', () => {
   scene2.classList.add('past');
   scene3.classList.add('active');
 });
+
+function closeModal() {
+  modal.style.display = 'none';
+  video.pause();
+  video.currentTime = 0; // Rewinds video to the start
+}
+
+// Close when clicking the 'X' button
+const closeBtn = document.getElementById('closeVideo');
+closeBtn.addEventListener('click', closeModal);
+
+// option 1: popup video
+const openVideo = document.getElementById('openVideo');
+const video = document.getElementById('popupVideo');
+
+// option 2: popup picture
+const openPicture = document.getElementById('openPicture');
+const picture = document.getElementById('popupPicture');
+
+// option 3: popup mail
+const openMail = document.getElementById('openMail');
+const mail = document.getElementById('popupMail');
+
+openVideo.addEventListener('click', () => {
+  video.style.display = 'block';
+  video.play();
+});
+
+openPicture.addEventListener('click', () => {
+  picture.style.display = 'block';
+});
+
+openMail.addEventListener('click', () => {
+  mail.style.display = 'block';
+});

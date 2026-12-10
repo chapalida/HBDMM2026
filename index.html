@@ -19,23 +19,46 @@
     <button class="circle" id="toScene2" aria-label="Zoom in"></button>
   </section>
 
-  <!-- Screen 2-->>
+  <!-- Screen 2-->
   <section id="scene2" class="scene">
     <img class="layer background" src="pics/scene2/bg.png" alt="">
     <img class="layer flower"      src="pics/scene2/flower.png"      alt="">
     <button class="circle2" id="toScene3" aria-label="Zoom in"></button>
   </section>
 
-  <!-- Screen 3-->>
+  <!-- Screen 3-->
   <section id="scene3" class="scene">
     <img class="layer background" src="pics/scene2/bg.png" alt="">
     <img class="layer phone"      src="pics/scene3/bg-phone.png"      alt="">
     <img class="layer icon-video"      src="pics/scene3/icon-video.png"      alt="">
     <img class="layer icon-cat"      src="pics/scene3/icon-cat.png"      alt="">
     <img class="layer icon-mail"      src="pics/scene3/icon-mail.png"      alt="">
-    <button class="circle-scene3-1" id="toScene4" aria-label="Zoom in"></button>
-    <button class="circle-scene3-2" id="toScene5" aria-label="Zoom in"></button>
-    <button class="circle-scene3-3" id="toScene6" aria-label="Zoom in"></button>
+    <button class="circleVideo" id="openVideo"></button>
+    <button class="circlePicture" id="openPicture"></button>
+    <button class="circleMail" id="openMail"></button>
+
+    <!-- close button -->
+    <span class="closeBtn" id="closeVideo">
+      <button class="circleClose" id="toScene3"></button>
+    </span>
+
+    <!-- option 1: video -->
+    <video class="layer videoContent" id="popupVideo" controls>
+      <img class="layer folder" src="pics/scene4/folder.png" alt="">
+      <source class="layer video" src="pics/scene4/video.mp4" type="video/mp4">
+    </video>
+
+    <!-- option 2: cat -->
+    <video class="pictureContent" id="popupPicture">
+      <img class="layer folder" src="pics/scene4/folder.png" alt="">
+      <img class="layer picture" src="pics/scene4/picture.png" alt="">
+    </video>
+
+    <!-- option 3: mail -->
+    <div class="mailContent" id="popupMail">
+      <img class="layer folder" src="pics/scene4/folder.png" alt="">
+      <img class="layer background" src="pics/scene4/mail.png" alt="">
+    </div>
   </section>
 
   <script src="script.js"></script>

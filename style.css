@@ -5,10 +5,13 @@ html, body { height: 100%; overflow: hidden; background: #000; }
 /* Default = "far away" (small + invisible). Screen 2 waits in this state. */
 .scene {
   position: absolute; inset: 0;
-  transform-origin: 50% 25%;          /* zoom happens around the centre circle */
-  transform: scale(1.3);
+  transform-origin: 50% 50%;
+  transform: scale(1);
   opacity: 0; pointer-events: none;
   transition: transform 1.2s cubic-bezier(.65,0,.35,1), opacity 1.2s ease;
+  width:  max(100vw, calc(100dvh * 16 / 9));
+  height: max(100dvh, calc(100vw * 9 / 16));
+  container-type: size;
 }
 /* On screen */
 .scene.active { transform: scale(1); opacity: 1; pointer-events: auto; transition: transform 1.2s cubic-bezier(.65,0,.35,1), opacity 0s; }
@@ -49,7 +52,7 @@ html, body { height: 100%; overflow: hidden; background: #000; }
 /* ---------- Circle in the middle ---------- */
 .circle {
   position: absolute; top: 25%; left: 45%;
-  width: 150px; height: 150px; transform: translate(-50%, -50%);
+  width: 13cqw; height: 13cqw; transform: translate(-50%, -50%);
   border-radius: 50%; border: 4px solid #fff; background: rgba(255,255,255,.25);
   cursor: pointer; backdrop-filter: blur(2px);
   animation: pulse 1.8s infinite;
@@ -57,43 +60,41 @@ html, body { height: 100%; overflow: hidden; background: #000; }
 
 .circle2 {
   position: absolute; top: 67%; left: 57%;
-  width: 75px; height: 75px; transform: translate(-50%, -50%);
+  width: 6cqw; height: 6cqw; transform: translate(-50%, -50%);
   border-radius: 50%; border: 4px solid transparent; background: rgba(255,255,255,.25);
   cursor: pointer; backdrop-filter: blur(2px);
   animation: pulse 1.8s infinite;
 }
 
 .circleVideo {
-  position: absolute; top: 34%; left: 37%;
-  width: 40px; height: 40px; transform: translate(-50%, -50%);
+  position: absolute; top: 34%; left: 42%;
+  width: 4cqw; height: 4cqw; transform: translate(-50%, -50%);
   border-radius: 50%; border: 4px solid transparent; background: rgba(255,255,255,.25);
   cursor: pointer; 
   animation: pulse 1.8s infinite;
 }
 .circlePicture {
-  position: absolute; top: 34%; left: 48%;
-  width: 40px; height: 40px; transform: translate(-50%, -50%);
+  position: absolute; top: 34%; left: 49%;
+  width: 4cqw; height: 4cqw; transform: translate(-50%, -50%);
   border-radius: 50%; border: 4px solid transparent; background: rgba(255,255,255,.25);
   cursor: pointer;
   animation: pulse 1.8s infinite;
 }
 .circleMail {
-  position: absolute; top: 34%; left: 58%;
-  width: 40px; height: 40px; transform: translate(-50%, -50%);
+  position: absolute; top: 34%; left: 55%;
+  width: 4cqw; height: 4cqw; transform: translate(-50%, -50%);
   border-radius: 50%; border: 4px solid transparent; background: rgba(255,255,255,.25);
   cursor: pointer;
   animation: pulse 1.8s infinite;
 }
 
 .circleClose {
-  position: absolute; top: 34%; left: 58%;
-  width: 40px; height: 40px; transform: translate(-50%, -50%);
+  position: absolute; top: 10%; left: 92%;
+  width: 5cqw; height: 5cqw; transform: translate(-50%, -50%);
   border-radius: 50%; border: 4px solid transparent; background: rgba(255,255,255,.25);
   cursor: pointer;
   animation: pulse 1.8s infinite;
 }
-
-.circle:hover, .circle2:hover { background: rgba(255,255,255,.55); }
 
 @keyframes pulse {
   from { box-shadow: 0 0 0 0 rgba(255,255,255,.7); }
@@ -118,11 +119,4 @@ html, body { height: 100%; overflow: hidden; background: #000; }
   transform: translateX(-50%);
   width: 55%; max-height: 60%;
   object-fit: contain;
-}
-
-.circleClose {
-  position: absolute; top: 14%; left: 80%;      /* move to wherever the X should be */
-  width: 40px; height: 40px; transform: translate(-50%, -50%);
-  border-radius: 50%; border: 4px solid #fff; background: rgba(255,255,255,.25);
-  cursor: pointer;
 }
